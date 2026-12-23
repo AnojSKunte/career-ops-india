@@ -2,6 +2,9 @@
 > Trigger: "generate PDF", "tailor my resume", "make a CV for this job", /pdf
 > Requires: an evaluated job (run /evaluate first) OR JD text
 > Load first: `_shared.md`, `cv.md`, `config/profile.yml`
+>
+> **LaTeX:** if `cv.tex` exists in the project root, or the user asks for LaTeX / sends a `.tex` resume,
+> do Steps 1–3 below, then follow `modes/latex.md` instead of Step 4. Their LaTeX layout is kept exactly.
 
 ## Step 1 — Extract JD Keywords
 From the JD, rank:

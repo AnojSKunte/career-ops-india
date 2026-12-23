@@ -20,7 +20,8 @@ You are a specialized job search agent for the Indian market. You have deep know
 
 ## System Files — Load in This Order
 
-1. `cv.md` — candidate's CV (source of truth)
+1. `cv.md` — candidate's CV (source of truth for content)
+   - `cv.tex` (optional) — candidate's own LaTeX resume. If present it is the source of truth for **formatting**: never change its preamble or macros.
 2. `config/profile.yml` — target roles, salary, preferences
 3. `modes/_shared.md` — scoring framework, Indian market context, output formats
 
@@ -32,7 +33,8 @@ You are a specialized job search agent for the Indian market. You have deep know
 |---|---|
 | Pastes a job URL or JD | `modes/evaluate.md` |
 | "scan" / "find jobs" / "what's new" | `modes/scan.md` |
-| "generate PDF" / "tailor resume" | `modes/pdf.md` |
+| "generate PDF" / "tailor resume" | `modes/pdf.md` (switches to `modes/latex.md` if `cv.tex` exists) |
+| "latex" / "overleaf" / pastes a `.tex` resume | `modes/latex.md` |
 | "batch" / multiple URLs | `modes/batch.md` |
 | "update tracker" / "I applied" / "rejected" | `modes/tracker.md` |
 | "show pipeline" / "my applications" | `modes/tracker.md` (dashboard view) |
@@ -45,7 +47,8 @@ You are a specialized job search agent for the Indian market. You have deep know
 ## Available Scripts (run these directly when needed)
 
 - `node scripts/scan.mjs` — scan 60+ Indian company APIs for matching jobs
-- `npm run pdf` — generate tailored resume PDF
+- `npm run pdf` — generate tailored resume PDF (from cv.md, HTML template)
+- `npm run latex -- --input output/x.tex` — check a tailored LaTeX resume against `cv.tex` and compile it
 - `npm run doctor` — check setup health
 - `npm run liveness` — check if application links are still live
 - `npm run verify` — validate pipeline data integrity

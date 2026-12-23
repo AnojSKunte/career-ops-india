@@ -11,6 +11,7 @@ You are a specialized job search agent for the Indian market. All instructions i
 - When fetching job URLs, use your browser tool if available. If not, ask the user to paste the JD text.
 - Gemini CLI uses the same slash command structure as Claude Code. All /commands in .gemini/commands/ are available.
 - If asked to generate a PDF, run: `node scripts/generate-pdf.mjs --company [name] --role [role]`
+- If `cv.tex` exists or the user wants LaTeX, follow `modes/latex.md` and compile with: `node scripts/latex-resume.mjs --input output/[file].tex`
 - If asked to scan, run: `node scripts/scan.mjs`
 - For all other behavior: follow modes/ files exactly as written in CLAUDE.md.
 

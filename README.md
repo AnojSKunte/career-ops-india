@@ -36,6 +36,7 @@ Inspired by [career-ops](https://github.com/santifer/career-ops) by Santiago —
 | `/evaluate [URL]` | Scores a job A–F across 10 dimensions. Flags ghost jobs, wrong level, salary gaps. |
 | `/batch [URLs]` | Evaluates up to 30 jobs at once. Ranks them. Cuts the noise. |
 | `/pdf [job]` | Rewrites your resume for a specific job — injects JD keywords, reorders bullets, stays truthful. |
+| `/latex [job]` | Same tailoring, output as LaTeX. Save your LaTeX resume as `cv.tex` to keep its exact layout, or a built-in ATS-safe template is used. Needs a LaTeX engine installed separately (Tectonic, MiKTeX or TeX Live), or upload the `.tex` to Overleaf. |
 | `/tracker` | Logs applications. Tracks stages. Spots stale ones. Shows conversion rates. |
 | `/prep [company]` | Interview prep: SQL patterns, case study frameworks, company brief, 48-hr study plan. |
 | `/contact` | Outreach messages: LinkedIn cold, referral ask, post-interview thank you, cold email. |
@@ -155,6 +156,7 @@ All commands work identically in Claude Code and Gemini CLI.
 /scan                               Re-scan companies, show new listings
 /batch                              Evaluate multiple jobs at once
 /pdf [company] [role]               Generate tailored resume PDF
+/latex [company] [role]             Generate tailored LaTeX resume (keeps your cv.tex format)
 /tracker                            Log an update to your pipeline
 /pipeline                           View your full application dashboard
 /prep [company] [role]              Interview preparation
@@ -175,6 +177,7 @@ npm run verify        # Validate data/pipeline.json integrity
 npm run dedup         # Remove duplicate pipeline entries
 npm run sync-check    # Check cv.md and profile.yml are in sync
 npm run pdf           # Generate PDF (usually called via /pdf in AI CLI)
+npm run latex         # Check + compile a LaTeX resume (needs a separately installed LaTeX engine)
 ```
 
 ---
@@ -300,6 +303,7 @@ career-ops-india/
 ├── CLAUDE.md                    ← AI brain for Claude Code (auto-loaded)
 ├── GEMINI.md                    ← AI brain for Gemini CLI (auto-loaded)
 ├── cv.md                        ← YOUR resume (gitignored — fill this in)
+├── cv.tex                       ← OPTIONAL: your LaTeX resume, its format is kept (gitignored)
 ├── config/
 │   ├── profile.example.yml      ← Template — copy to profile.yml
 │   └── profile.yml              ← YOUR config (gitignored)
@@ -308,6 +312,7 @@ career-ops-india/
 │   ├── evaluate.md              ← Single job evaluation
 │   ├── scan.md                  ← Portal scan + result interpretation
 │   ├── pdf.md                   ← Tailored resume PDF generation
+│   ├── latex.md                 ← Tailored LaTeX resume (format-locked to cv.tex)
 │   ├── batch.md                 ← Multi-job evaluation
 │   ├── tracker.md               ← Pipeline tracking
 │   ├── prep.md                  ← Interview preparation
@@ -318,6 +323,7 @@ career-ops-india/
 ├── scripts/
 │   ├── scan.mjs                 ← ATS API scanner (no AI needed)
 │   ├── generate-pdf.mjs         ← PDF generation via Puppeteer
+│   ├── latex-resume.mjs         ← LaTeX format checks + compile to PDF
 │   ├── doctor.mjs               ← Setup health checker
 │   ├── check-liveness.mjs       ← Dead link detector
 │   ├── verify-pipeline.mjs      ← Pipeline data integrity
@@ -326,6 +332,7 @@ career-ops-india/
 │   └── open-dashboard.mjs       ← Opens browser dashboard
 ├── templates/
 │   ├── cv-template.html         ← ATS-safe HTML template for PDF
+│   ├── cv-template.tex          ← ATS-safe LaTeX template (used when there is no cv.tex)
 │   └── dashboard.html           ← Pipeline visual dashboard
 ├── .claude/commands/            ← Slash commands for Claude Code
 ├── .gemini/commands/            ← Slash commands for Gemini CLI
