@@ -147,6 +147,23 @@ try {
   );
 }
 
+// ── LaTeX (optional) ─────────────────────────────────────────────────────────
+section("LaTeX resume (optional)");
+const texEngines = ["latexmk", "tectonic", "pdflatex", "xelatex"].filter((e) => {
+  try { execSync(`${process.platform === "win32" ? "where" : "which"} ${e}`, { stdio: "pipe" }); return true; }
+  catch { return false; }
+});
+const hasCvTex = fs.existsSync(path.join(ROOT, "cv.tex"));
+if (hasCvTex) ok("cv.tex found", "LaTeX format base for /latex and /pdf");
+if (texEngines.length) {
+  ok(`LaTeX engine: ${texEngines.join(", ")}`);
+} else if (hasCvTex) {
+  warn("cv.tex exists but no LaTeX engine is installed",
+    "Install Tectonic (tectonic-typesetting.github.io) or MiKTeX (miktex.org), or compile on Overleaf");
+} else {
+  ok("No LaTeX setup", "optional: add cv.tex + Tectonic/MiKTeX to get LaTeX resumes");
+}
+
 // ── Data directory ────────────────────────────────────────────────────────────
 section("Data directory");
 const dataDir = path.join(ROOT, "data");

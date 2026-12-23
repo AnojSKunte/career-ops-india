@@ -6,6 +6,7 @@
   "scripts": {
     "scan": "node scripts/scan.mjs",
     "pdf": "node scripts/generate-pdf.mjs",
+    "latex": "node scripts/latex-resume.mjs",
     "doctor": "node scripts/doctor.mjs",
     "liveness": "node scripts/check-liveness.mjs",
     "verify": "node scripts/verify-pipeline.mjs",

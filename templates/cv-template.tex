@@ -1,0 +1,109 @@
+%% =============================================================================
+%% career-ops-india — default ATS-safe LaTeX resume template
+%%
+%% Used when you have NOT supplied your own cv.tex.
+%% Compiles with pdflatex, xelatex, lualatex, latexmk or tectonic.
+%%
+%% RULES FOR AI MODELS (see modes/latex.md):
+%%   * Everything above \begin{document} is the PREAMBLE. Never edit it.
+%%     scripts/latex-resume.mjs refuses to compile if it changes.
+%%   * Use ONLY the macros defined below in the body. Do not invent new ones.
+%%   * Escape LaTeX special characters in content:  % -> \%   & -> \&
+%%     # -> \#   _ -> \_   $ -> \$   ~ -> \textasciitilde{}   ^ -> \textasciicircum{}
+%%   * Replace every {{PLACEHOLDER}} line or block with real content from cv.md.
+%%     Delete optional sections (e.g. Certifications) if there is nothing true to put there.
+%% =============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=12mm,bottom=12mm,left=14mm,right=14mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% Makes PDF text extractable and copy-pasteable, which ATS parsers need.
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+
+% Section headings: plain text plus a rule. Standard names, so ATS can parse them.
+\titleformat{\section}{\large\bfseries\uppercase}{}{0pt}{}[\vspace{-4pt}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\setlist[itemize]{leftmargin=12pt,topsep=1pt,itemsep=1pt,parsep=0pt,label=\textbullet}
+
+% ── Resume macros: the body uses ONLY these ──────────────────────────────────
+% \cvheader{Full Name}{contact line: phone | email | links}
+\newcommand{\cvheader}[2]{%
+  {\centering{\LARGE\bfseries #1}\\[3pt]{\small #2}\par}\vspace{2pt}}
+
+% \cvrole{Job Title}{Dates}{Company}{Location}
+\newcommand{\cvrole}[4]{%
+  \textbf{#1}\hfill{\small #2}\\
+  \textit{#3}\hfill{\small\textit{#4}}\par\vspace{1pt}}
+
+% \cvsubrole{Product or sub-team name}: optional grouping inside one role
+\newcommand{\cvsubrole}[1]{\vspace{2pt}{\small\bfseries #1}\par}
+
+% \cvproject{Project Name}{Stack or one-line descriptor}{optional link or date}
+\newcommand{\cvproject}[3]{%
+  \textbf{#1}\,{\small\textit{| #2}}\hfill{\small #3}\par}
+
+% \cvedu{Institution}{Dates}{Degree, branch}{CGPA / percentage}
+\newcommand{\cvedu}[4]{%
+  \textbf{#1}\hfill{\small #2}\\
+  #3\hfill{\small #4}\par}
+
+% \cvskill{Category}{comma-separated skills}
+\newcommand{\cvskill}[2]{\textbf{#1:} #2\par}
+
+% Space between entries
+\newcommand{\cvgap}{\vspace{4pt}}
+
+\begin{document}
+
+\cvheader{{{FULL_NAME}}}{%
+  {{PHONE}} \,|\, \href{mailto:{{EMAIL}}}{{{EMAIL}}} \,|\,
+  \href{{{LINKEDIN_URL}}}{{{LINKEDIN_DISPLAY}}} \,|\,
+  \href{{{GITHUB_URL}}}{{{GITHUB_DISPLAY}}} \,|\, {{LOCATION}}}
+
+\section{Summary}
+{{SUMMARY: 2--3 lines, tailored to the JD. See modes/pdf.md Step 2.}}
+
+\section{Experience}
+\cvrole{{{JOB_TITLE}}}{{{START}} -- {{END}}}{{{COMPANY}}}{{{CITY}}}
+\begin{itemize}
+  \item {{BULLET: Verb + what + tool + measured result}}
+  \item {{BULLET}}
+\end{itemize}
+\cvgap
+
+\section{Projects}
+\cvproject{{{PROJECT_NAME}}}{{{STACK}}}{{{LINK_OR_DATE}}}
+\begin{itemize}
+  \item {{BULLET}}
+\end{itemize}
+\cvgap
+
+\section{Skills}
+\cvskill{Languages}{{{SKILLS}}}
+\cvskill{Frameworks \& Tools}{{{SKILLS}}}
+\cvskill{Databases \& Infra}{{{SKILLS}}}
+
+\section{Education}
+\cvedu{{{INSTITUTION}}}{{{START}} -- {{END}}}{{{DEGREE}}}{CGPA: {{CGPA}}}
+
+\section{Certifications}
+\begin{itemize}
+  \item {{CERTIFICATION}}
+\end{itemize}
+
+\end{document}

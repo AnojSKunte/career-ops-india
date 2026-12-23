@@ -1,5 +1,6 @@
 # Personal data — NEVER commit these
 cv.md
+cv.tex
 config/profile.yml
 data/pipeline.json
 data/scan_results.json
@@ -32,3 +33,11 @@ __pycache__/
 *$py.class
 *.db
 data/*.db
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

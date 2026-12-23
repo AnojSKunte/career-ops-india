@@ -1,0 +1,1 @@
+Load modes/_shared.md, cv.md, config/profile.yml, modes/pdf.md, modes/latex.md. If cv.tex exists use it as the format base; if I pasted a LaTeX resume, import it as cv.tex first. Generate a tailored LaTeX resume for: $ARGUMENTS
