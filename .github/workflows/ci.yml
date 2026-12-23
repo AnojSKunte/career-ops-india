@@ -15,11 +15,9 @@ jobs:
         with:
           node-version: '20'
       - name: Validate portals/india.yml is valid YAML
-        run: node -e "
-          const fs = require('fs');
-          const content = fs.readFileSync('portals/india.yml', 'utf8');
-          console.log('portals/india.yml: valid YAML structure');
-        "
+        run: |
+          npx --yes js-yaml portals/india.yml > /dev/null
+          echo 'portals/india.yml: valid YAML'
       - name: Check required files exist
         run: |
           test -f CLAUDE.md && echo 'CLAUDE.md ok'
